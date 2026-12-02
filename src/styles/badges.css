@@ -1,0 +1,168 @@
+.dk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--dk-radius-pill);
+  color: var(--dk-text-2);
+  background: var(--dk-fill);
+  font-size: var(--dk-text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.dk-badge:is(.ok, .warn, .bad, .info) {
+  color: var(--dk-tone);
+  background: color-mix(in srgb, var(--dk-tone) 15%, transparent);
+}
+
+.dk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--dk-radius-pill);
+  background: var(--dk-chip-bg);
+  color: var(--dk-text);
+  font-size: var(--dk-text-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+button.dk-chip[aria-pressed='true'] {
+  background: var(--dk-text);
+  color: var(--dk-bg);
+}
+
+.dk-status-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--dk-tone, var(--dk-green));
+}
+.dk-status-dot.lg {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+}
+.dk-status-dot.lg.bad {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dk-tone) 20%, transparent);
+}
+.dk-status-dot.corner {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  border: 2px solid var(--dk-surface);
+}
+
+.dk-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--dk-radius);
+  --dk-alert-c: var(--dk-tone, var(--dk-red));
+  background: color-mix(in srgb, var(--dk-alert-c) 14%, transparent);
+  color: var(--dk-text);
+  font-size: var(--dk-text-md);
+  font-weight: 500;
+  text-align: left;
+}
+.dk-alert > .dk-alert-icon {
+  flex: none;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.dk-alert > .dk-alert-icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--dk-alert-c);
+}
+.dk-alert > .dk-alert-body {
+  flex: 1;
+  min-width: 0;
+}
+.dk-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dk-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 36px 0 24px;
+  text-align: center;
+}
+.dk-empty > .dk-empty-art {
+  display: block;
+  width: min(280px, 100%);
+  margin: 0 auto 20px;
+}
+.dk-empty p {
+  margin: 4px 0 0;
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-base);
+}
+.dk-empty .dk-btn {
+  margin-top: 24px;
+}
+
+.dk-auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 36px var(--dk-gutter) 64px;
+}
+.dk-auth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.dk-auth-logo {
+  display: block;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.25));
+  animation: dk-bob 3s ease-in-out infinite;
+}
+.dk-auth-logo > :is(img, svg) {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+.dk-auth-card > p {
+  margin: 4px 0 0;
+  color: var(--dk-text-2);
+}
+.dk-auth-card .dk-error {
+  margin-top: 16px;
+}
+.dk-auth-card .dk-btn {
+  margin-top: 24px;
+}
+@keyframes dk-bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
