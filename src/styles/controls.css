@@ -1,0 +1,191 @@
+.dk-field {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--dk-radius-md);
+  outline: none;
+  background: var(--dk-fill);
+  color: var(--dk-text);
+  font: inherit;
+}
+.dk-field:focus-visible {
+  outline: 2px solid var(--dk-tint);
+  outline-offset: -1px;
+}
+textarea.dk-field {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 14px;
+  resize: vertical;
+}
+.dk-field.outline {
+  border: 1px solid var(--dk-border);
+  background: var(--dk-bg);
+}
+.dk-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-sm);
+}
+.dk-search {
+  width: min(260px, 100%);
+  padding: 8px 16px;
+  border: 1px solid var(--dk-border);
+  border-radius: var(--dk-radius-pill);
+  background: var(--dk-bg);
+  color: var(--dk-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.dk-search:focus {
+  outline: 2px solid var(--dk-tint);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+.dk-segmented {
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--dk-fill);
+}
+.dk-segment {
+  flex: 1;
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: var(--dk-text);
+  font-size: var(--dk-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--dk-fast), box-shadow var(--dk-fast);
+}
+.dk-segment[aria-checked='true'] {
+  background: var(--dk-segment-on);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.dk-toggle {
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  border-radius: var(--dk-radius-pill);
+  background: var(--dk-fill-2);
+  transition: background 0.2s;
+}
+.dk-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    0 1px 1px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s var(--dk-ease);
+}
+.dk-toggle[aria-checked='true'] {
+  background: var(--dk-green);
+}
+.dk-toggle[aria-checked='true']::after {
+  transform: translateX(20px);
+}
+.dk-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dk-scroller {
+  --dk-fade: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--dk-fade-l, 0px), #000 calc(100% - var(--dk-fade-r, 0px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--dk-fade-l, 0px), #000 calc(100% - var(--dk-fade-r, 0px)), transparent);
+}
+.dk-scroller.fade-l {
+  --dk-fade-l: var(--dk-fade);
+}
+.dk-scroller.fade-r {
+  --dk-fade-r: var(--dk-fade);
+}
+.dk-scroller::-webkit-scrollbar {
+  display: none;
+}
+.dk-scroller.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.dk-scroller > * {
+  scroll-snap-align: center;
+}
+
+.dk-swatches {
+  display: flex;
+  gap: 6px;
+  padding: 2px;
+}
+.dk-swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.dk-swatch[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--dk-surface),
+    0 0 0 4px var(--dk-text-3);
+}
+
+.dk-glyphs {
+  display: grid;
+  grid-auto-columns: max(44px, calc((100% - 5 * 4px) / 6));
+  grid-auto-flow: column;
+  gap: 4px;
+}
+.dk-glyph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.dk-glyph-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--dk-fill);
+  color: var(--dk-text-2);
+}
+.dk-glyph-ic svg {
+  width: 24px;
+  height: 24px;
+}
+.dk-glyph[aria-checked='true'] .dk-glyph-ic {
+  background: var(--dk-glyph-on, var(--dk-tint));
+  color: #fff;
+}
+.dk-glyph-label {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-2xs);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-glyph[aria-checked='true'] .dk-glyph-label {
+  color: var(--dk-text);
+  font-weight: 600;
+}
