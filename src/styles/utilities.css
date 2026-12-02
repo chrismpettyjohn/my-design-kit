@@ -1,0 +1,36 @@
+:where(button)[class*='dk-'],
+.dk-sheet-bar :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dk-meta {
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-sm);
+}
+.dk-mono {
+  font-family: var(--dk-font-mono);
+}
+.dk-error {
+  color: var(--dk-red);
+  font-size: var(--dk-text-md);
+}
+.dk-tone-ok,
+.dk-tone-warn,
+.dk-tone-bad {
+  font-weight: 600;
+}
+.dk-tone-ok {
+  color: var(--dk-good-text);
+}
+.dk-tone-warn {
+  color: var(--dk-warn-text);
+}
+.dk-tone-bad {
+  color: var(--dk-bad-text);
+}

@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: reduce) {
+  [class^='dk-'],
+  [class*=' dk-'],
+  [class^='dk-']::before,
+  [class*=' dk-']::before,
+  [class^='dk-']::after,
+  [class*=' dk-']::after,
+  .dk-sheet::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
