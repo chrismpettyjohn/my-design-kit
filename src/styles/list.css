@@ -1,0 +1,300 @@
+.dk-list-section {
+  margin-bottom: 32px;
+}
+.dk-list-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px 7px;
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.dk-list-title .dk-icon-tile {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--dk-radius-xs);
+}
+.dk-list-title .dk-icon-tile svg {
+  width: 13px;
+  height: 13px;
+}
+.dk-list-title-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dk-list-foot {
+  margin: 0;
+  padding: 7px 16px 0;
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-sm);
+  line-height: 1.35;
+}
+.dk-list-foot b {
+  font-weight: 600;
+  color: var(--dk-text);
+}
+:is(details.dk-list-section, details.dk-acc) > summary {
+  list-style: none;
+  cursor: pointer;
+}
+:is(details.dk-list-section, details.dk-acc) > summary::-webkit-details-marker {
+  display: none;
+}
+:is(details.dk-list-section, details.dk-acc) > summary .dk-chev {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+:is(details.dk-list-section, details.dk-acc:not(.closing))[open] > summary .dk-chev {
+  transform: rotate(90deg);
+}
+details.dk-list-section:not([open]) {
+  margin-bottom: 20px;
+}
+
+.dk-group {
+  overflow: hidden;
+  border-radius: var(--dk-radius);
+  background: var(--dk-surface);
+}
+
+.dk-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px 10px var(--dk-cell-inset, 16px);
+  color: var(--dk-text);
+  font-size: var(--dk-text-base);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+}
+a.dk-cell:hover {
+  text-decoration: none;
+}
+:is(.dk-cell, .dk-acc) + :is(.dk-cell, .dk-acc)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--dk-cell-inset, 16px);
+  height: 0.5px;
+  background: var(--dk-hairline);
+  z-index: 2;
+}
+.dk-acc {
+  position: relative;
+}
+.dk-cell.lead + .dk-cell::before {
+  left: calc(var(--dk-cell-inset, 16px) + 42px);
+}
+.dk-cell.indent {
+  --dk-cell-inset: 58px;
+}
+button.dk-cell,
+a.dk-cell {
+  cursor: pointer;
+  transition: background var(--dk-fast);
+}
+button.dk-cell:active:not(:disabled),
+a.dk-cell:active {
+  background: var(--dk-fill);
+}
+button.dk-cell:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.dk-cell.action {
+  color: var(--dk-tint);
+}
+.dk-cell.danger {
+  color: var(--dk-red);
+}
+.dk-cell.parent {
+  font-weight: 500;
+}
+.dk-cell.child {
+  --dk-cell-inset: 36px;
+  min-height: 40px;
+  font-size: var(--dk-text-md);
+}
+.dk-cell.parent + .dk-cell.child::before {
+  display: none;
+}
+.dk-cell-lead {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+.dk-cell-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.dk-cell-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-cell-detail {
+  overflow: hidden;
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-cell-value {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dk-text-2);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-cell-label {
+  flex: none;
+  width: var(--dk-cell-label-width, 92px);
+}
+.dk-cell .dk-chev {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--dk-text-3);
+}
+.dk-cell .dk-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--dk-tint);
+}
+.dk-cell input,
+.dk-cell select,
+.dk-cell textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--dk-text);
+  font: inherit;
+}
+.dk-cell select {
+  flex: 0 1 auto;
+  color: var(--dk-text-2);
+  text-align: right;
+  appearance: none;
+  cursor: pointer;
+}
+.dk-cell textarea {
+  resize: vertical;
+}
+.dk-cell input.end {
+  flex: 0 1 auto;
+  text-align: right;
+}
+.dk-cell input.end.tint {
+  color: var(--dk-tint);
+  cursor: pointer;
+}
+.dk-cell input.narrow {
+  flex: 0 0 72px;
+  text-align: right;
+}
+.dk-cell.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.dk-copy-cell {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.dk-copy-hit {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 0;
+  text-align: left;
+}
+.dk-copy-hit > .dk-cell-value {
+  color: var(--dk-tint);
+  font-size: var(--dk-text-md);
+  font-weight: 500;
+}
+
+details.dk-acc > summary {
+  font-weight: 600;
+}
+details.dk-acc > summary .dk-cell-value {
+  font-weight: 400;
+}
+.dk-acc-body {
+  border-top: 0.5px solid var(--dk-hairline);
+  background: color-mix(in srgb, var(--dk-fill) 35%, transparent);
+}
+.dk-acc-body > .dk-cell {
+  --dk-cell-inset: 32px;
+  min-height: 44px;
+  font-size: var(--dk-text-md);
+}
+.dk-acc-body > .dk-cell.child {
+  --dk-cell-inset: 52px;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.dk-cell.dk-swipe {
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+.dk-swipe-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--dk-surface);
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+.dk-swipe-content.dragging {
+  transition: none;
+}
+.dk-swipe-action {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  background: var(--dk-red);
+  color: #fff;
+  font-size: var(--dk-text-md);
+  font-weight: 600;
+}
