@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+
+  --dk-ink: #1d1d1f;
+
+  --dk-bg-page: light-dark(#ffffff, #000000);
+  --dk-bg-subtle: light-dark(#f5f5f7, #1d1d1f);
+  --dk-bg-grouped: light-dark(#f2f2f7, #000000);
+  --dk-bg: var(--dk-bg-page);
+  --dk-surface: light-dark(#ffffff, #1c1c1e);
+  --dk-surface-2: light-dark(#f2f2f7, #2c2c2e);
+  --dk-fill: light-dark(rgba(120, 120, 128, 0.12), rgba(118, 118, 128, 0.24));
+  --dk-fill-2: light-dark(rgba(120, 120, 128, 0.2), rgba(118, 118, 128, 0.36));
+  --dk-bar: light-dark(rgba(249, 249, 251, 0.8), rgba(22, 22, 24, 0.75));
+
+  --dk-sheet-bg: light-dark(var(--dk-bg-grouped), var(--dk-surface));
+  --dk-sheet-surface: light-dark(var(--dk-surface), var(--dk-surface-2));
+  --dk-segment-on: light-dark(var(--dk-surface), #636366);
+
+  --dk-text: light-dark(#1d1d1f, #f5f5f7);
+  --dk-text-2: light-dark(#6e6e73, #98989d);
+  --dk-text-3: light-dark(#aeaeb2, #636366);
+
+  --dk-hairline: light-dark(rgba(60, 60, 67, 0.18), rgba(84, 84, 88, 0.6));
+  --dk-border: light-dark(#d2d2d7, #424245);
+
+  --dk-tint: var(--dk-blue);
+  --dk-tint-soft: color-mix(in srgb, var(--dk-tint) 14%, transparent);
+  --dk-link: light-dark(#0066cc, #2997ff);
+  --dk-button-bg: var(--dk-ink);
+  --dk-button-text: light-dark(#ffffff, #f5f5f7);
+
+  --dk-green: light-dark(#34c759, #30d158);
+  --dk-red: light-dark(#ff3b30, #ff453a);
+  --dk-orange: light-dark(#ff9500, #ff9f0a);
+  --dk-yellow: #ffcc00;
+  --dk-teal: #30b0c7;
+  --dk-cyan: #32ade6;
+  --dk-blue: light-dark(#007aff, #0a84ff);
+  --dk-indigo: #5856d6;
+  --dk-purple: #af52de;
+  --dk-pink: #ff2d55;
+  --dk-gray: #8e8e93;
+
+  --dk-good-text: light-dark(#248a3d, #30d158);
+  --dk-warn-text: light-dark(#c93400, #ffb340);
+  --dk-bad-text: light-dark(#d70015, #ff6961);
+
+  --dk-grad-orange: linear-gradient(135deg, #ffb340, #ff7a00);
+  --dk-grad-cyan: linear-gradient(135deg, #7ad7ff, #32ade6);
+  --dk-grad-green: linear-gradient(135deg, #5de07a, #28b446);
+  --dk-grad-indigo: linear-gradient(135deg, #7d7aff, #5856d6);
+  --dk-grad-graphite: linear-gradient(135deg, #a1a1a6, #636366);
+  --dk-grad-red: linear-gradient(135deg, #ff6961, #ff3b30);
+  --dk-grad-blue: linear-gradient(135deg, #5ac8fa, #007aff);
+  --dk-grad-teal: linear-gradient(135deg, #6ee0d8, #30b0c7);
+  --dk-grad-yellow: linear-gradient(135deg, #ffd60a, #ffb800);
+  --dk-grad-pink: linear-gradient(135deg, #ff7aa2, #ff2d55);
+  --dk-grad-purple: linear-gradient(135deg, #da8fff, #af52de);
+  --dk-grad-gray: linear-gradient(135deg, #aeaeb2, #8e8e93);
+
+  --dk-shadow:
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), transparent),
+    0 4px 16px light-dark(rgba(0, 0, 0, 0.04), transparent);
+  --dk-shadow-pop: 0 8px 30px rgba(0, 0, 0, 0.14);
+  --dk-shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.3);
+  --dk-backdrop: rgba(0, 0, 0, 0.35);
+  --dk-logo-ink: brightness(0);
+
+  --dk-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --dk-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --dk-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --dk-text-2xs: 11px;
+  --dk-text-xs: 12px;
+  --dk-text-sm: 13px;
+  --dk-text-md: 15px;
+  --dk-text-base: 17px;
+  --dk-text-lg: 1.125rem;
+  --dk-text-xl: 1.25rem;
+  --dk-text-2xl: 1.5rem;
+
+  --dk-radius-xs: 6px;
+  --dk-radius-sm: 8px;
+  --dk-radius-md: 10px;
+  --dk-radius: 12px;
+  --dk-radius-lg: 14px;
+  --dk-radius-xl: 18px;
+  --dk-radius-pill: 980px;
+
+  --dk-column: 960px;
+  --dk-measure: 680px;
+  --dk-gutter: 24px;
+  --dk-section: clamp(48px, 9vw, 80px);
+
+  --dk-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --dk-ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dk-fast: 0.15s;
+
+  --dk-leading: 1.6;
+  --dk-tracking: normal;
+  --dk-chip-bg: var(--dk-bg-subtle);
+  --dk-container-end: var(--dk-section);
+  --dk-page-max: calc(var(--dk-column) + var(--dk-gutter) * 2);
+}
+
+@property --dk-tone {
+  syntax: '*';
+  inherits: false;
+}
+
+.ok {
+  --dk-tone: var(--dk-green);
+}
+.warn {
+  --dk-tone: var(--dk-orange);
+}
+.bad {
+  --dk-tone: var(--dk-red);
+}
+.info {
+  --dk-tone: var(--dk-tint);
+}
+.idle {
+  --dk-tone: var(--dk-text-3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-dk-scheme='light']) {
+    --dk-logo-ink: brightness(0) invert(1);
+  }
+}
+
+:root[data-dk-scheme='dark'] {
+  color-scheme: dark;
+  --dk-logo-ink: brightness(0) invert(1);
+}
+
+:root[data-dk-scheme='light'] {
+  color-scheme: light;
+}
+
+:root[data-dk-variant='app'] {
+  --dk-bg: var(--dk-bg-grouped);
+  --dk-gutter: 16px;
+  --dk-column: 880px;
+  --dk-leading: 1.4;
+  --dk-tracking: -0.01em;
+  --dk-chip-bg: var(--dk-fill);
+  --dk-container-end: 64px;
+}
