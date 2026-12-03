@@ -9,14 +9,22 @@ export function Segmented<T extends string>(props: {
   options: readonly T[] | readonly {value: T; label: JSX.Element}[];
   onChange: (v: T) => void;
   label?: string;
+  disabled?: boolean;
   class?: string;
 }) {
   const opts = () => props.options.map(o => (typeof o === 'string' ? {value: o, label: o as JSX.Element} : o));
   return (
-    <div class={cx('dk-segmented', props.class)} role="radiogroup" aria-label={props.label}>
+    <div class={cx('dk-segmented', props.class)} role="radiogroup" aria-label={props.label} aria-disabled={props.disabled || undefined}>
       <For each={opts()}>
         {o => (
-          <button type="button" role="radio" class="dk-segment" aria-checked={props.value === o.value} onClick={() => props.onChange(o.value)}>
+          <button
+            type="button"
+            role="radio"
+            class="dk-segment"
+            aria-checked={props.value === o.value}
+            disabled={props.disabled}
+            onClick={() => props.value !== o.value && props.onChange(o.value)}
+          >
             {o.label}
           </button>
         )}

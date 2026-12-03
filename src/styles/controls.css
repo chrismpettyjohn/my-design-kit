@@ -63,6 +63,10 @@ textarea.dk-field {
   white-space: nowrap;
   transition: background var(--dk-fast), box-shadow var(--dk-fast);
 }
+.dk-segment:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 .dk-segment[aria-checked='true'] {
   background: var(--dk-segment-on);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
