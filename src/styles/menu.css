@@ -90,9 +90,10 @@
 .dk-menu-item.danger {
   color: var(--dk-red);
 }
-.dk-menu-item:disabled {
+.dk-menu-item:is(:disabled, [aria-disabled='true']) {
   opacity: 0.4;
   cursor: default;
+  pointer-events: none;
 }
 .dk-menu-item > .dk-menu-item-icon {
   flex: none;

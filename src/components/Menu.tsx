@@ -56,14 +56,16 @@ export function MenuItem(
     active?: boolean;
     href?: string;
     keepOpen?: boolean;
+    disabled?: boolean;
     onSelect?: () => void;
     children: JSX.Element;
   } & Omit<JSX.HTMLAttributes<HTMLElement>, 'onSelect' | 'ref'>,
 ) {
   const ctx = useContext(MenuContext);
-  const [own, rest] = splitProps(props, ['icon', 'checked', 'danger', 'active', 'href', 'keepOpen', 'onSelect', 'children', 'class']);
+  const [own, rest] = splitProps(props, ['icon', 'checked', 'danger', 'active', 'href', 'keepOpen', 'disabled', 'onSelect', 'children', 'class']);
   const s = slots(own, ['icon']);
-  const select = () => {
+  const select = (e: MouseEvent) => {
+    if (own.disabled) return e.preventDefault();
     own.onSelect?.();
     if (!own.keepOpen) ctx?.close();
   };
@@ -74,6 +76,8 @@ export function MenuItem(
       href={own.href}
       role={own.checked === undefined ? 'menuitem' : 'menuitemradio'}
       aria-checked={own.checked}
+      disabled={own.href ? undefined : own.disabled}
+      aria-disabled={own.href && own.disabled ? true : undefined}
       {...rest}
       class={cx('dk-menu-item', own.danger && 'danger', own.active && 'active', own.class)}
       onClick={select}
