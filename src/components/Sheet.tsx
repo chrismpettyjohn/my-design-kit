@@ -19,6 +19,7 @@ export type SheetProps = {
   cancelLabel?: string;
   backLabel?: string;
   width?: number;
+  locked?: boolean;
   children: JSX.Element;
 };
 
@@ -53,8 +54,10 @@ export function Sheet(props: SheetProps) {
       classList={{nested: nested(), covered: covered(), popped: popped()}}
       style={{'--dk-sheet-width': px(props.width)}}
       onAnimationEnd={e => e.target === el && setPopped(false)}
+      onKeyDown={e => e.key === 'Escape' && props.locked && e.preventDefault()}
+      onCancel={e => props.locked && e.preventDefault()}
       onClose={() => props.open && props.onClose()}
-      onClick={e => e.target === el && dismissAll()}
+      onClick={e => e.target === el && !props.locked && dismissAll()}
     >
       <Show when={props.open}>
         <header class="dk-sheet-bar">
