@@ -1,6 +1,6 @@
 {
   "name": "my-design-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SolidJS UI library: grouped lists, sheets, stat tiles, calendars, and editorial layout, with light/dark tokens.",
   "keywords": [
     "solid",
