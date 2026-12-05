@@ -1,6 +1,6 @@
 {
-  "name": "my-design-kit",
-  "version": "0.1.2",
+  "name": "@ex-operato/design-kit",
+  "version": "0.1.0",
   "description": "SolidJS UI library: grouped lists, sheets, stat tiles, calendars, and editorial layout, with light/dark tokens.",
   "keywords": [
     "solid",
@@ -15,11 +15,11 @@
   "author": "Christopher Pettyjohn",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chrismpettyjohn/my-design-kit.git"
+    "url": "git+https://github.com/chrismpettyjohn/design-kit.git"
   },
-  "homepage": "https://github.com/chrismpettyjohn/my-design-kit#readme",
+  "homepage": "https://github.com/chrismpettyjohn/design-kit#readme",
   "bugs": {
-    "url": "https://github.com/chrismpettyjohn/my-design-kit/issues"
+    "url": "https://github.com/chrismpettyjohn/design-kit/issues"
   },
   "type": "module",
   "sideEffects": [

@@ -103,7 +103,7 @@ function App() {
 
   return (
     <>
-      <Navbar tone="tinted" brand={<Brand href="#" mark={<IconTile color="green">{Icon.wave()}</IconTile>} badge={false} name="my-design-kit" />}>
+      <Navbar tone="tinted" brand={<Brand href="#" mark={<IconTile color="green">{Icon.wave()}</IconTile>} badge={false} name="@ex-operato/design-kit" />}>
         <Menu trigger={t => <MenuTrigger {...t} avatar={<Avatar name="Chris" size={28} />} label="chris" />}>
           <MenuHeader title="chris" detail="Signed in" />
           <MenuLabel>Collections</MenuLabel>
@@ -123,7 +123,7 @@ function App() {
       <Container>
         <Hero
           eyebrow="SolidJS UI library"
-          title="my-design-kit"
+          title="@ex-operato/design-kit"
           actions={
             <>
               <Button variant="ink" size="lg" href="#app">
@@ -352,7 +352,7 @@ function App() {
               <p>Code was never the job.</p>
             </blockquote>
             <pre>
-              <code>bun add my-design-kit</code>
+              <code>bun add @ex-operato/design-kit</code>
             </pre>
           </Prose>
           <Actions>
@@ -368,7 +368,7 @@ function App() {
         </Section>
       </Container>
 
-      <Footer start={`© ${new Date().getFullYear()} my-design-kit`} links={[{label: 'GitHub', href: '#'}, {label: 'RSS', href: '#'}]} />
+      <Footer start={`© ${new Date().getFullYear()} @ex-operato/design-kit`} links={[{label: 'GitHub', href: '#'}, {label: 'RSS', href: '#'}]} />
 
       <Sheet open={sheet()} onClose={() => setSheet(false)} title="Basking">
         <SheetHero art={<IconTile color="yellow" size={56} round>{Icon.bulb()}</IconTile>} title="104°" sub="Above the 95° high limit" />
